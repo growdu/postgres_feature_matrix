@@ -43,7 +43,7 @@
   </template>
   
   <script setup>
-  import { computed } from 'vue'
+  import { computed, onMounted } from 'vue'
   import { useFeatureStore } from '@/store/featureStore'
   
   const store = useFeatureStore()
@@ -57,15 +57,18 @@
   })
   
   const selectedVersions = computed({
-    get: () => store.selectedVersions.length
-      ? store.selectedVersions
-      : versions.value,
+    get: () => store.selectedVersions,
     set: v => (store.selectedVersions = v)
   })
   
   const keyword = computed({
     get: () => store.keyword,
     set: v => (store.keyword = v)
+  })
+  
+  // 初始化默认勾选最新 5 个版本
+  onMounted(() => {
+    store.initDefaultVersions()
   })
   </script>
   

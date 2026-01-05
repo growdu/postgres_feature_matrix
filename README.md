@@ -1,5 +1,22 @@
-# Vue 3 + Vite
+# postgres feature matrix
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+![alt text](image.png)
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## start
+
+```shell
+git clone https://github.com/growdu/postgres_feature_matrix.git
+cd postgres_feature_matrix
+npm install
+npm run start
+```
+
+## update feature data
+
+```shell
+cd script
+uv venv
+uv pip install requests beautifulsoup4
+python scrape_feature_matrix.py
+cp featureMatrix.json ../src/data/
+```

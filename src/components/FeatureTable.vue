@@ -4,37 +4,22 @@
       border
       stripe
       style="width: 100%"
-      :header-cell-style="{ background: '#f5f7fa' }"
       height="600"
-      :max-height="600"
-      :scroll-x="true"
     >
-      <!-- 固定宽度列 -->
-      <el-table-column
-        prop="group"
-        label="Category"
-        width="260"
-        fixed
-      />
-      <el-table-column
-        prop="name"
-        label="Feature"
-        width="300"
-        fixed
-      />
+      <!-- 固定前两列 -->
+      <el-table-column fixed label="Category" width="260" prop="group" />
+      <el-table-column fixed label="Feature" width="300" prop="name" />
   
-      <!-- 动态版本列 -->
+      <!-- 动态版本列，只渲染勾选的版本 -->
       <el-table-column
-        v-for="v in visibleVersions"
+        v-for="v in selectedVersions"
         :key="v"
         :label="`PG ${v}`"
         align="center"
         :min-width="90"
       >
         <template #default="{ row }">
-          <el-icon v-if="row.versions[v]" color="#67C23A">
-            <Check />
-          </el-icon>
+          <el-icon v-if="row.versions[v]" color="#67C23A"><Check /></el-icon>
           <span v-else>—</span>
         </template>
       </el-table-column>
@@ -48,28 +33,18 @@
   
   const store = useFeatureStore()
   
+  // 表格数据：只按搜索/分类过滤
   const tableData = computed(() => store.filteredRows)
   
-  // 动态列
-  const visibleVersions = computed(() =>
-    store.selectedVersions.length
-      ? store.selectedVersions
-      : store.allVersions
-  )
+  // 当前勾选的版本列
+  const selectedVersions = computed(() => store.selectedVersions)
   </script>
   
   <style scoped>
-  /* 表格滚动 */
   .el-table__body-wrapper {
     overflow-x: auto;
   }
   
-  /* 让表格整体自适应宽度 */
-  .el-table {
-    table-layout: fixed;
-  }
-  
-  /* 动态列内容居中 */
   .el-table td {
     text-align: center;
   }

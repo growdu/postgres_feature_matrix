@@ -6,7 +6,7 @@ export const useFeatureStore = defineStore('feature', {
     matrix,
     selectedVersions: [],
     keyword: '',
-    selectedGroup: null  // 新增：选择分类
+    selectedGroup: null
   }),
 
   getters: {
@@ -19,20 +19,26 @@ export const useFeatureStore = defineStore('feature', {
       return state.matrix.map(g => g.group)
     },
 
+    // 行过滤只按搜索关键词和分类
     filteredRows(state) {
       return state.matrix.flatMap(group => {
         if (state.selectedGroup && group.group !== state.selectedGroup) return []
-
-        return group.features
-          .filter(f =>
-            f.name.toLowerCase().includes(state.keyword.toLowerCase())
-          )
-          .map(f => ({
-            group: group.group,
-            name: f.name,
-            versions: f.versions
-          }))
+        return group.features.filter(f =>
+          f.name.toLowerCase().includes(state.keyword.toLowerCase())
+        ).map(f => ({
+          group: group.group,
+          name: f.name,
+          versions: f.versions
+        }))
       })
+    }
+  },
+
+  actions: {
+    // 初始化默认勾选最新五个版本
+    initDefaultVersions() {
+      const versions = this.allVersions
+      this.selectedVersions = versions.slice(0, 5)
     }
   }
 })
